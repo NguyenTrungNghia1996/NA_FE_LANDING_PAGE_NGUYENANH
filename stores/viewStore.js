@@ -20,7 +20,7 @@ kỹ thuật, môi trường, kinh tế...một cách chuyên nghiệp, minh b�
       {
         title: "Thời khóa biểu VnTimeTable (WEB VERSION)",
         description: `VnTimeTable là phần mềm chuyên dụng trong việc xếp thời khóa biểu cho các trường phổ thông, được phát triển dựa trên nhiều năm nghiên cứu và ứng dụng thực tiễn.`,
-        url: "/vntimetable",
+        url: "/vntimetable_web",
         image: ""
       }
     ]

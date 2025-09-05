@@ -64,7 +64,7 @@
       </div>
 
       <div class="flex flex-col">
-        <div v-for="(f, index) in features_highlight" :key="index" class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-5 items-center mb-10 sm:mb-14">
+        <div v-for="(f, index) in features_highlight" :key="index" class="grid grid-cols-1 lg:grid-cols-2 gap-2 md:gap-1 items-center mb-2 sm:mb-4">
           <!-- Image (placeholder) -->
           <SlideWrapper_2D :reverse="index % 2 === 1" :once="true" class="order-1" :class="index % 2 === 1 ? 'lg:order-2' : 'lg:order-1'">
             <div v-if="f.image" class="relative w-full max-w-[420px] mx-auto overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center">

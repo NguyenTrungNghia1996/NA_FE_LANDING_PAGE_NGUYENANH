@@ -76,6 +76,7 @@
           <!-- Text -->
           <SlideWrapper_2D :reverse="index % 2 === 0" :once="true" class="order-2" :class="index % 2 === 1 ? 'lg:order-1' : 'lg:order-2'">
             <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 p-5 sm:p-6">
+              <div class="flex justify-center font-bold leading-7 text-xl pb-3">{{ f.title }}</div>
               <ul class="list-disc pl-5 text-gray-700 leading-7 text-base sm:text-lg">
                 <li>{{ f.text }}</li>
               </ul>
@@ -203,22 +204,27 @@ const benefits = ref([
 // Key features (images left/right with placeholders)
 const features_highlight = ref([
   {
+    title: "Tiết kiệm thời gian gấp nhiều lần",
     text: "Tiết kiệm thời gian gấp nhiều lần: Phần mềm được thiết kế để xử lý tự động hàng loạt ràng buộc phức tạp như: phân bổ lịch dạy tránh trùng tiết giữa các lớp, sắp xếp phòng học chuyên môn phù hợp (phòng thí nghiệm, phòng tin học, phòng ngoại ngữ…), hay đảm bảo lịch nghỉ của giáo viên. Toàn bộ quá trình vốn cần nhiều ngày, thậm chí hàng tuần khi làm thủ công, nay chỉ mất vài phút để hoàn thành. Điều này không chỉ giúp tiết kiệm thời gian mà còn giảm đáng kể áp lực cho người phụ trách xếp thời khóa biểu",
     image: "https://image.nguyenanh-est.com/website/Picture2.png",
   },
   {
+    title: "Truy cập mọi lúc, mọi nơi",
     text: "Truy cập mọi lúc, mọi nơi: Nhờ nền tảng web, giáo viên và cán bộ quản lý có thể truy cập hệ thống từ bất kỳ thiết bị nào có kết nối internet, bao gồm máy tính, laptop, máy tính bảng hay điện thoại di động. Điều này cho phép theo dõi, xem lịch dạy – học và thực hiện điều chỉnh ngay cả khi không có mặt tại trường, đảm bảo tính linh hoạt và chủ động trong công tác quản lý.",
     image: "https://image.nguyenanh-est.com/website/Picture3.jpg",
   },
   {
+    title: "Đồng bộ và hiệu quả",
     text: "Đồng bộ và hiệu quả: Mọi thay đổi trên hệ thống, dù là điều chỉnh nhỏ nhất như hoán đổi một tiết dạy, đều được cập nhật tức thì và hiển thị thống nhất cho tất cả người dùng có quyền truy cập. Cơ chế đồng bộ thời gian thực này giúp loại bỏ tình trạng thông tin chồng chéo, nhầm lẫn hay sai lệch giữa các phiên bản khác nhau, đồng thời đảm bảo giáo viên và cán bộ quản lý luôn có dữ liệu chính xác nhất để sử dụng.",
     image: "https://image.nguyenanh-est.com/website/Picture4.jpg",
   },
   {
+    title: "Giao diện thân thiện",
     text: "Giao diện thân thiện: Hệ thống được xây dựng theo hướng trực quan, dễ sử dụng ngay cả với người ít kinh nghiệm về công nghệ. Các thao tác kéo – thả giúp việc sắp xếp, thay đổi hoặc điều chỉnh thời khóa biểu trở nên đơn giản và nhanh chóng. Thiết kế màu sắc rõ ràng, bố cục hợp lý cũng giúp người dùng dễ dàng phân biệt các lớp học, môn học, phòng học và giáo viên, từ đó giảm sai sót trong quá trình thao tác.",
     image: "https://image.nguyenanh-est.com/website/Picture5.jpg",
   },
   {
+    title: "Tối ưu quản lý tổng thể",
     text: "Tối ưu quản lý tổng thể: Phần mềm không chỉ cung cấp thời khóa biểu cho từng lớp học, mà còn hiển thị linh hoạt theo nhiều đối tượng khác nhau như môn học, giáo viên, hoặc phòng học. Nhờ vậy, Ban giám hiệu có cái nhìn toàn diện về tình hình giảng dạy và sử dụng nguồn lực. Đây là cơ sở quan trọng để đưa ra quyết định quản lý, điều chỉnh nhân sự hoặc phân bổ tài nguyên một cách hiệu quả và hợp lý nhất.",
     image: "https://image.nguyenanh-est.com/website/Picture6.jpg",
   },

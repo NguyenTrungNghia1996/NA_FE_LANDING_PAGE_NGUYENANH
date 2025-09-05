@@ -67,8 +67,8 @@
         <div v-for="(f, index) in features_highlight" :key="index" class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-5 items-center mb-10 sm:mb-14">
           <!-- Image (placeholder) -->
           <SlideWrapper_2D :reverse="index % 2 === 1" :once="true" class="order-1" :class="index % 2 === 1 ? 'lg:order-2' : 'lg:order-1'">
-            <div v-if="f.image" class="relative w-full max-w-[420px] mx-auto overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-              <NuxtImg :src="f.image" :alt="f.alt || 'Feature image'" class="w-full h-full object-cover" sizes="sm:100vw md:50vw lg:560px" loading="lazy" />
+            <div v-if="f.image" class="relative w-full max-w-[420px] mx-auto overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 flex items-center justify-center">
+              <NuxtImg :src="f.image" :alt="f.alt || 'Feature image'" class="w-full h-full object-contain" sizes="sm:100vw md:50vw lg:560px" loading="lazy" />
             </div>
             <div v-else class="w-full max-w-[420px] mx-auto aspect-[4/3] rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center text-gray-400">Hình ảnh</div>
           </SlideWrapper_2D>
@@ -123,6 +123,32 @@
         </SlideWrapper_2D>
       </div>
     </section>
+    <!-- App Screens Section -->
+    <section class="container mx-auto px-3 sm:px-4 pb-12 sm:pb-16">
+      <div class="text-center mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0b2c5a]">
+          Giao diện phần mềm
+          <br class="hidden sm:block" />
+          xếp thời khóa biểu NaTimeTable
+        </h2>
+        <p class="mt-4 text-gray-600 max-w-3xl mx-auto">NATimeTable – giải pháp toàn diện giúp trường học tiết kiệm thời gian, tối ưu nguồn lực và nâng cao hiệu quả giảng dạy.</p>
+        <div class="mt-3 h-1.5 w-20 sm:w-24 mx-auto bg-gradient-to-r from-[#0b2c5a] to-blue-500 rounded-full"></div>
+      </div>
+
+      <div class="space-y-10 sm:space-y-14">
+        <div v-for="(s, i) in screensUI" :key="i" class="flex flex-col items-center">
+          <div class="w-full max-w-6xl">
+            <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 p-2 sm:p-3">
+              <div v-if="s.image" class="relative w-full rounded-xl overflow-hidden bg-white flex items-center justify-center">
+                <NuxtImg :src="s.image" :alt="s.alt || s.caption" class="w-full h-full object-contain" sizes="sm:100vw md:80vw lg:1200px" loading="lazy" />
+              </div>
+              <div v-else class="w-full aspect-[16/9] rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center text-gray-400">Hình ảnh</div>
+            </div>
+          </div>
+          <p class="mt-4 text-center text-gray-700 italic">{{ s.caption }}</p>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -141,6 +167,13 @@ const data_breadcrumb = ref([
   { url: "/", label: "Trang chủ" },
   { url: "/sanpham", label: "Sản phẩm" },
   { url: "/vntimetable", label: "NATimeTable" },
+]);
+
+// App screens placeholder list
+const screensUI = ref([
+  { caption: "Màn hình sau khi đăng nhập", image: "https://image.nguyenanh-est.com/website/1757045147968_Picture1.png" },
+  { caption: "Màn hình xếp thời khóa biểu", image: "https://image.nguyenanh-est.com/website/1757045163635_Picture2.png" },
+  { caption: "Màn hình tinh chỉnh thời khóa biểu", image: "https://image.nguyenanh-est.com/website/1757045172823_Picture3.png" },
 ]);
 
 // Benefits content for the web version
@@ -170,23 +203,23 @@ const benefits = ref([
 // Key features (images left/right with placeholders)
 const features_highlight = ref([
   {
-    text: "Tiết kiệm thời gian gấp nhiều lần: Hệ thống tự động xử lý hàng loạt ràng buộc phức tạp (tránh trùng tiết, phòng học chuyên môn, lịch nghỉ của giáo viên…) trong vài phút, thay vì hàng tuần như cách thủ công.",
+    text: "Tiết kiệm thời gian gấp nhiều lần: Phần mềm được thiết kế để xử lý tự động hàng loạt ràng buộc phức tạp như: phân bổ lịch dạy tránh trùng tiết giữa các lớp, sắp xếp phòng học chuyên môn phù hợp (phòng thí nghiệm, phòng tin học, phòng ngoại ngữ…), hay đảm bảo lịch nghỉ của giáo viên. Toàn bộ quá trình vốn cần nhiều ngày, thậm chí hàng tuần khi làm thủ công, nay chỉ mất vài phút để hoàn thành. Điều này không chỉ giúp tiết kiệm thời gian mà còn giảm đáng kể áp lực cho người phụ trách xếp thời khóa biểu",
     image: "https://image.nguyenanh-est.com/website/Picture2.png",
   },
   {
-    text: "Truy cập mọi lúc, mọi nơi: Giáo viên và cán bộ quản lý có thể theo dõi, chỉnh sửa lịch ngay cả khi không ở trường.",
+    text: "Truy cập mọi lúc, mọi nơi: Nhờ nền tảng web, giáo viên và cán bộ quản lý có thể truy cập hệ thống từ bất kỳ thiết bị nào có kết nối internet, bao gồm máy tính, laptop, máy tính bảng hay điện thoại di động. Điều này cho phép theo dõi, xem lịch dạy – học và thực hiện điều chỉnh ngay cả khi không có mặt tại trường, đảm bảo tính linh hoạt và chủ động trong công tác quản lý.",
     image: "https://image.nguyenanh-est.com/website/Picture3.jpg",
   },
   {
-    text: "Đồng bộ và hiệu quả: Mọi thay đổi được cập nhật tức thì, tránh nhầm lẫn, thông tin luôn rõ ràng và chính xác.",
+    text: "Đồng bộ và hiệu quả: Mọi thay đổi trên hệ thống, dù là điều chỉnh nhỏ nhất như hoán đổi một tiết dạy, đều được cập nhật tức thì và hiển thị thống nhất cho tất cả người dùng có quyền truy cập. Cơ chế đồng bộ thời gian thực này giúp loại bỏ tình trạng thông tin chồng chéo, nhầm lẫn hay sai lệch giữa các phiên bản khác nhau, đồng thời đảm bảo giáo viên và cán bộ quản lý luôn có dữ liệu chính xác nhất để sử dụng.",
     image: "https://image.nguyenanh-est.com/website/Picture4.jpg",
   },
   {
-    text: "Giao diện thân thiện: Hỗ trợ kéo – thả, dễ thao tác cho cả người ít kinh nghiệm công nghệ.",
+    text: "Giao diện thân thiện: Hệ thống được xây dựng theo hướng trực quan, dễ sử dụng ngay cả với người ít kinh nghiệm về công nghệ. Các thao tác kéo – thả giúp việc sắp xếp, thay đổi hoặc điều chỉnh thời khóa biểu trở nên đơn giản và nhanh chóng. Thiết kế màu sắc rõ ràng, bố cục hợp lý cũng giúp người dùng dễ dàng phân biệt các lớp học, môn học, phòng học và giáo viên, từ đó giảm sai sót trong quá trình thao tác.",
     image: "https://image.nguyenanh-est.com/website/Picture5.jpg",
   },
   {
-    text: "Tối ưu quản lý tổng thể: Cung cấp thời khóa biểu theo nhiều đối tượng (lớp, môn học, giáo viên, phòng học...) để ban giám hiệu dễ dàng ra quyết định.",
+    text: "Tối ưu quản lý tổng thể: Phần mềm không chỉ cung cấp thời khóa biểu cho từng lớp học, mà còn hiển thị linh hoạt theo nhiều đối tượng khác nhau như môn học, giáo viên, hoặc phòng học. Nhờ vậy, Ban giám hiệu có cái nhìn toàn diện về tình hình giảng dạy và sử dụng nguồn lực. Đây là cơ sở quan trọng để đưa ra quyết định quản lý, điều chỉnh nhân sự hoặc phân bổ tài nguyên một cách hiệu quả và hợp lý nhất.",
     image: "https://image.nguyenanh-est.com/website/Picture6.jpg",
   },
 ]);
